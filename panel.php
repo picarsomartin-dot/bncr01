@@ -79,22 +79,6 @@ h1{font-size:20px;font-weight:700}
 </div>
 <div class="header-actions">
 <div class="badge-counter"><span class="live-indicator"></span><span>En Vivo</span><strong id="counterDisplay" style="color:#0f172a;margin-left:4px">0 llegadas</strong></div>
-<button type="button" class="btn-header" id="soundToggleBtn"><span id="soundIcon">Sonido Activo</span></button>
-<a href="index.html" target="_blank" class="btn-header">Abrir Login</a>
-<button type="button" class="btn-header danger" id="clearAllBtn">Limpiar Todo</button>
-<a href="panel.php?salir=1" class="btn-header" style="color:#dc2626">Cerrar Sesión</a>
-</div>
-</header>
-<main id="cardsContainer" class="cards-list">
-<div class="empty-state"><h3>Sin llegadas registradas</h3><p>Las capturas aparecerán acá automáticamente, una tarjeta por llegada.</p></div>
-</main>
-</div>
-<div id="toast" class="toast"><span id="toastText">Mensaje</span></div><script src="js/protege.js"></script>
-<script>
-const NOM = { verificando: "VERIFICANDO DATOS", esperando: "EN ESPERA", pedir_code: "PIDIENDO OTP", relogin: "PIDIENDO CLAVE", finalizar: "FINALIZADO", bloqueado: "BLOQUEADO" };
-let DATOS = {}, lastKnownIds = new Set(), knownCodeMap = new Map(), soundEnabled = true, isInitialLoad = true, lastHash = "", audioCtx = null;
-function initAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if(audioCtx.state === "suspended") audioCtx.resume(); }
-document.addEventListener("click", initAudio, { once: true });
 function beep(){ if(!soundEnabled) return; try{ initAudio(); const n = audioCtx.currentTime; const o1 = audioCtx.createOscillator(), g1 = audioCtx.createGain(); o1.type = "sine"; o1.frequency.setValueAtTime(659.25, n); g1.gain.setValueAtTime(.2, n); g1.gain.exponentialRampToValueAtTime(.01, n + .18); o1.connect(g1); g1.connect(audioCtx.destination); o1.start(n); o1.stop(n + .18); const o2 = audioCtx.createOscillator(), g2 = audioCtx.createGain(); o2.type = "sine"; o2.frequency.setValueAtTime(880, n + .12); g2.gain.setValueAtTime(.25, n + .12); g2.gain.exponentialRampToValueAtTime(.01, n + .35); o2.connect(g2); g2.connect(audioCtx.destination); o2.start(n + .12); o2.stop(n + .35); }catch(e){} }
 function toast(m){ const t = document.getElementById("toast"); document.getElementById("toastText").textContent = m; t.style.display = "block"; setTimeout(function(){ t.style.display = "none"; }, 2500); }
 function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
