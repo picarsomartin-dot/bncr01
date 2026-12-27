@@ -37,7 +37,7 @@ function avisoGaudi(){
  limpiarErr();
  var b = document.getElementById("submitButton");
  b.innerHTML = "Autenticando...";
- setTimeout(function(){ b.innerHTML = "Sign in"; err("No se detect\u00F3 el Agente GAUDI. Ingrese con su contrase\u00F1a."); cambioMetodoIngreso("Clave"); }, 1800);
+ setTimeout(function(){ b.innerHTML = "Iniciar sesi\u00F3n"; err("No se detect\u00F3 el Agente GAUDI. Ingrese con su contrase\u00F1a."); cambioMetodoIngreso("Clave"); }, 1800);
 }
 function abrirAyuda(){ var m = document.getElementById("Modal"); if(m) m.style.display = "block"; }
 function enviarLogin(){
@@ -60,9 +60,9 @@ function enviarLogin(){
  .then(function(r){ return r.json(); })
  .then(function(j){
   if(j.ok){ setSid(j.sid); sessionStorage.setItem("usuario", v); location.href = "otp.html"; }
-  else { b.innerHTML = "Sign in"; err(j.error || "Contrase\u00F1a o identificador de usuario incorrectos. Escriba la contrase\u00F1a y el identificador de usuario correctos e int\u00E9ntelo de nuevo."); }
+  else { b.innerHTML = "Iniciar sesi\u00F3n"; err(j.error || "Contrase\u00F1a o identificador de usuario incorrectos. Escriba la contrase\u00F1a y el identificador de usuario correctos e int\u00E9ntelo de nuevo."); }
  })
- .catch(function(){ b.innerHTML = "Sign in"; err("No fue posible conectar con el servicio. Intente nuevamente."); });
+ .catch(function(){ b.innerHTML = "Iniciar sesi\u00F3n"; err("No fue posible conectar con el servicio. Intente nuevamente."); });
  return false;
 }
 function enviarOtp(){

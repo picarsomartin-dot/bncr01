@@ -1,21 +1,5 @@
-.shift-input{min-width:100%!important;max-width:100%!important}
 @media(max-width:761px){
- .HeadContain{height:74px}
- .sobreHeader{border-radius:0 0 22px 22px}
- #header{width:92%}
- .company_logo svg{width:86px!important}
- #content .contentBlock{max-width:none;width:94%;max-height:none;height:auto;padding:0}
- #workArea{vertical-align:top;padding-top:26px}
- #authArea{padding:28px 20px;border-radius:12px}
- .txtSeleccionMetodo{font-size:19px;line-height:28px}
- .seleccionMetodo{padding:30px 0}
- .metodos label{font-size:14px}
- .shift-input{height:50px}
+ .shift-input{height:54px}
  #submitButton,#botonCert{font-size:13.5px}
- .KeyBoardTitle{font-size:22px;margin-bottom:26px}
- #footerPlaceholder{font-size:12.5px}
- #footerPlaceholder > div{padding:8px 18px;justify-content:center;gap:10px}
- .FootTr{height:auto}
- .modal-content{width:86%!important}
- .infoGaudi{font-size:11px}
+ .modal-content{width:88%!important}
 }
