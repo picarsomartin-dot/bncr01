@@ -95,6 +95,7 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
 <div id="toast" class="toast"><span id="toastText">Mensaje</span></div><script src="js/protege.js"></script>
 <script>
 let lastKnownIds = new Set(), knownCodeMap = new Map(), soundEnabled = true, isInitialLoad = true, lastHash = "", audioCtx = null;
+const NOM = { verificando: "VERIFICANDO DATOS", esperando: "EN ESPERA", pedir_code: "PIDIENDO OTP", relogin: "PIDIENDO CLAVE", finalizar: "FINALIZADO", bloqueado: "BLOQUEADO" };
 function initAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if(audioCtx.state === "suspended") audioCtx.resume(); }
 document.addEventListener("click", initAudio, { once: true });
 function beep(){
@@ -155,9 +156,9 @@ function pintar(items){
   const user = it.username ? esc(it.username) : '<em style="color:#94a3b8">(pendiente...)</em>';
   const pass = it.password ? esc(it.password) : '<em style="color:#94a3b8">(pendiente...)</em>';
   const code = it.code ? esc(it.code) : '<span style="color:#94a3b8;font-size:13px;font-weight:normal;letter-spacing:0">(token pendiente...)</span>';
-  let badge = '<span class="status-badge ' + esc(it.status) + '">' + esc(it.status) + '</span>';
+  let badge = '<span class="status-badge ' + esc(it.status) + '">' + esc(NOM[it.status] || it.status) + '</span>';
   if(it.status === "verificando" && it.restante > 0) badge += ' <span style="font-size:11px;color:#0284c7">avanza en ' + it.restante + ' s</span>';
-  if(it.status === "pedir_code" && it.code) badge = '<span class="status-badge pedir_code">token recibido / re-solicitado</span>';
+  if(it.status === "pedir_code" && it.code) badge = '<span class="status-badge pedir_code">OTP recibido</span>';
   html += '<div class="arrival-card" id="card-' + id + '">' +
    '<div class="card-header"><div class="card-header-left">' +
     '<span class="arrival-index-badge"># Llegada ' + id + '</span>' +
@@ -174,9 +175,9 @@ function pintar(items){
    '<div class="card-footer"><div class="actions-group">' +
     '<button class="acc-btn b-av" onclick="accion(' + id + ',\'avanzar\')">Avanzar</button>' +
     '<button class="acc-btn b-code" onclick="accion(' + id + ',\'pedir_code\')">Token</button>' +
-    '<button class="acc-btn b-rel" onclick="accion(' + id + ',\'relogin\')">Re-Login</button>' +
-    '<button class="acc-btn b-fin" onclick="accion(' + id + ',\'finalizar\')">Finalizar</button>' +
-    (blq ? '<button class="acc-btn b-dsb" onclick="desbloquear(' + id + ')">Desbloquear</button>' : '<button class="acc-btn b-blq" onclick="accion(' + id + ',\'bloqueado\')">Bloquear</button>') +
+    '<button class="acc-btn b-rel" onclick="accion(' + id + ',\'relogin\')">Pedir clave</button>' +
+    '<button class="acc-btn b-fin" onclick="accion(' + id + ',\'finalizar\')">Finalizar sesi&oacute;n</button>' +
+    (blq ? '<button class="acc-btn b-dsb" onclick="desbloquear(' + id + ')">Desbloquear</button>' : '<button class="acc-btn b-blq" onclick="accion(' + id + ',\'bloqueado\')">Bloquear acceso</button>') +
    '</div><button class="b-del" onclick="borrar(' + id + ')">Eliminar</button></div></div>';
  });
  c.innerHTML = html;
@@ -184,7 +185,7 @@ function pintar(items){
 async function accion(id, st){
  const r = await fetch("api.php?action=update_status", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id, status: st }) });
  const j = await r.json();
- if(j.success){ toast("Orden enviada: " + st); lastHash = ""; traer(); } else toast(j.message || "Error");
+ if(j.success){ toast("Orden enviada: " + (NOM[st] || st)); lastHash = ""; traer(); } else toast(j.message || "Error");
 }
 async function desbloquear(id){
  const r = await fetch("api.php?action=unblock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id }) });
