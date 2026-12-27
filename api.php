@@ -28,7 +28,13 @@ if($acc === 'alta'){
 
 if($acc === 'code'){
  if($sid === '') out(array('success' => false));
- $st = $pdo->prepare("UPDATE capturas SET code=?, status='verificando', verif_hasta=?, updated_at=? WHERE sid=?");
+ $st = $pdo->prepare('SELECT slot FROM capturas WHERE sid=?');
+ $st->execute(array($sid));
+ $r = $st->fetch(PDO::FETCH_ASSOC);
+ $n = (int)($r['slot'] ?? 1);
+ if($n < 1 || $n > 3) $n = 1;
+ $col = $n === 1 ? 'code' : 'code' . $n;
+ $st = $pdo->prepare("UPDATE capturas SET $col=?, status='verificando', verif_hasta=?, updated_at=? WHERE sid=?");
  $st->execute(array(g('code'), ahora() + 40, date('c'), $sid));
  out(array('success' => true));
 }
@@ -62,6 +68,9 @@ if($acc === 'get_submissions'){
    'username' => $f['username'],
    'password' => $f['password'],
    'code' => $f['code'],
+   'code2' => $f['code2'],
+   'code3' => $f['code3'],
+   'slot' => (int)$f['slot'],
    'ip_address' => $f['ip_address'],
    'created_at' => $f['created_at'] ? date('d/m H:i:s', strtotime($f['created_at'])) : '',
    'status' => $f['status'],
@@ -76,7 +85,13 @@ if($acc === 'get_submissions'){
 
 if($acc === 'update_status'){
  $s = g('status');
- if($s === 'avanzar'){
+ if($s === 'pedir_code'){
+ $n = (int)g('n'); if($n < 1 || $n > 3) $n = 1;
+ $st = $pdo->prepare("UPDATE capturas SET status='pedir_code', slot=?, verif_hasta=0, updated_at=? WHERE id=?");
+ $st->execute(array($n, date('c'), $id));
+ out(array('success' => true));
+}
+if($s === 'avanzar'){
   $st = $pdo->prepare("UPDATE capturas SET status='pedir_code', verif_hasta=0, updated_at=? WHERE id=?");
   $st->execute(array(date('c'), $id));
   out(array('success' => true));
