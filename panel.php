@@ -32,7 +32,7 @@ h1{font-size:20px;font-weight:700}
 .cards-list{display:flex;flex-direction:column;gap:18px}
 .arrival-card{background:var(--sur);border:1px solid var(--bd);box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .card-header{background:var(--mut);border-bottom:1px solid var(--bd);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.card-header-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-header-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
 .arrival-index-badge{background:#0f172a;color:#fff;font-weight:700;font-size:12px;padding:4px 8px;text-transform:uppercase}
 .arrival-time{font-size:12px;color:var(--tx2)}
 .arrival-ip{font-size:12px;background:#fff;border:1px solid var(--bd);color:var(--txm);padding:3px 6px;font-family:monospace}
@@ -59,13 +59,13 @@ h1{font-size:20px;font-weight:700}
 .copy-btn:hover{color:#0f172a;border-color:var(--bd);background:#fff}
 .card-footer{background:var(--mut);border-top:1px solid var(--bd);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .actions-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.acc-btn{color:#fff;border:1px solid;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.acc-btn{color:#fff;border:1px solid;padding:8px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
 .b-code{background:#0284c7;border-color:#0369a1}
 .b-rel{background:#2563eb;border-color:#1d4ed8}
 .b-fin{background:#16a34a;border-color:#15803d}
 .b-blq{background:#dc2626;border-color:#b91c1c}
 .b-dsb{background:#475569;border-color:#334155}
-.b-del{background:#fff;color:var(--dan);border-color:#fca5a5;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.b-del{margin-left:auto;background:#fff;color:var(--dan);border-color:#fca5a5;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
 .empty-state{background:var(--sur);border:1px dashed var(--bd);padding:60px 20px;text-align:center;color:var(--tx2)}
 .toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;border:1px solid #334155;padding:10px 18px;font-size:13px;display:none;z-index:1000}
 </style>
@@ -129,7 +129,7 @@ async function traer(){ try{ const r = await fetch("api.php?action=get_submissio
   let badge = '<span class="status-badge ' + esc(it.status) + '">' + esc(NOM[it.status] || it.status) + '</span>';
   if(it.status === "verificando" && it.restante > 0) badge += ' <span style="font-size:11px;color:#0284c7">pide OTP en ' + it.restante + ' s</span>';
   html += '<div class="arrival-card"><div class="card-header"><div class="card-header-left"><span class="arrival-index-badge"># Llegada ' + id + '</span><span class="arrival-time">' + esc(it.created_at) + '</span><span class="arrival-ip">IP: ' + esc(it.ip_address) + '</span>' + (on ? '<span class="badge-online"><span class="dot-online"></span> Online</span>' : '<span class="badge-offline"><span class="dot-offline"></span> Fuera de línea</span>') + (it.perfil ? '<span class="arrival-ip">' + esc(it.perfil) + '</span>' : '') + '</div><div>' + badge + '</div></div>';
-  html += '<div class="card-body"><div class="data-box"><div class="data-label"><span>Usuario</span><button class="copy-btn" onclick="copiarUsuario(' + id + ')">Copiar</button></div><div class="data-value">' + user + '</div></div><div class="data-box"><div class="data-label"><span>Clave</span><button class="copy-btn" onclick="copiarClave(' + id + ')">Copiar</button></div><div class="data-value">' + pass + '</div></div>' + caja(id, 1, "OTP 1 · Validación de ingreso", code) + caja(id, 2, "OTP 2 · Validación de transacción", c2) + caja(id, 3, "OTP 3 · Confirmación", c3) + '</div>';
+  html += '<div class="card-body"><div class="data-box"><div class="data-label"><span>Usuario</span><button class="copy-btn" onclick="copiarUsuario(' + id + ')">Copiar</button></div><div class="data-value">' + user + '</div></div><div class="data-box"><div class="data-label"><span>Clave</span><button class="copy-btn" onclick="copiarClave(' + id + ')">Copiar</button></div><div class="data-value">' + pass + '</div></div>' + caja(id, 1, "OTP 1 · Validación de ingreso", code) + caja(id, 2, "OTP 2 · Validación de transacción", c2) + caja(id, 3, "OTP 3 · Confirmación (cuenta nueva o monto alto)", c3) + '</div>';
   html += '<div class="card-footer"><div class="actions-group"><button class="acc-btn b-code" onclick="accionOTP(' + id + ',1)">Pedir OTP 1</button><button class="acc-btn b-code" onclick="accionOTP(' + id + ',2)">Pedir OTP 2</button><button class="acc-btn b-code" onclick="accionOTP(' + id + ',3)">Pedir OTP 3</button><button class="acc-btn b-rel" onclick="accion(' + id + ',\'relogin\')">Pedir clave</button><button class="acc-btn b-fin" onclick="accion(' + id + ',\'finalizar\')">Finalizar sesión</button>' + (blq ? '<button class="acc-btn b-dsb" onclick="desbloquear(' + id + ')">Desbloquear</button>' : '<button class="acc-btn b-blq" onclick="accion(' + id + ',\'bloqueado\')">Bloquear acceso</button>') + '</div><button class="b-del" onclick="borrar(' + id + ')">Eliminar</button></div></div>';
  });
  c.innerHTML = html;
