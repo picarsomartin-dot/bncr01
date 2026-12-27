@@ -1,0 +1,71 @@
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:local('Montserrat'),url(../fonts/montserrat.woff2) format('woff2')}
+*{margin:0;padding:0}
+html,body{height:100%;width:100%;background:#F6F9F6;color:#fff;font-family:"Open Sans",Arial,sans-serif;font-size:13px;min-width:100%}
+body{font-size:.9em}
+#fullPage,#brandingWrapper{width:100%;height:100%;background:inherit}
+#branding{width:100%;height:100%;background:url(../img/fondo.png) center/cover no-repeat}
+#footer{display:none}
+.HeadContain{height:100px;width:100%}
+.sobreHeader{width:100%;height:100%;border-radius:0 0 32px 32px;background:#001966}
+#header{width:97%;max-width:1170px;margin:0 auto}
+.company_logo svg{max-width:90%;float:left;width:110px;margin-top:10px}
+#contentWrapper,#content{width:100%;height:100%}
+#content .contentBlock{max-width:200px;height:100%;max-height:480px;width:97%;display:table;margin:auto}
+.MainContent{width:100%;background-size:cover;background-repeat:no-repeat;background-position:center}
+#workArea{display:table-cell;width:100%;height:100%;vertical-align:middle}
+#authArea{background:#fff;border-radius:8px;display:flex;padding:55px 48px;align-items:center;gap:10px}.txtSeleccionMetodo{text-align:center;color:#1E2732;font-size:25px;font-weight:400;line-height:40px}
+.seleccionMetodo{position:relative;padding:48px 0}
+.seleccionMetodo input,.seleccionMetodo label{cursor:pointer}
+.seleccionMetodo div:first-child{position:absolute;left:20px}
+.seleccionMetodo div:last-child{position:absolute;right:0}
+.seleccionMetodo label{color:#1E2732;font-size:15px;font-weight:600;line-height:28px;margin-left:10px}
+.shift-group{position:relative;padding-bottom:20px!important}
+.shift-input{border-radius:8px;border:1px solid #B7C0CB!important;background:#F6F7F9!important;height:48px;outline:none;font-weight:600;max-width:284px;min-width:284px}
+.shift-input::placeholder{color:#1E2732;font-weight:600}
+.shift-input:placeholder-shown{padding:5px}
+.shift-input:not(:placeholder-shown){padding:10px 5px 0}
+.shift-input:placeholder-shown + .shift-label{visibility:hidden}
+.shift-input + .shift-label{position:absolute;left:6px;top:5px;font-size:10px;visibility:visible;color:#1E2732}
+.shift-input:focus::placeholder{visibility:hidden}
+#loginArea{text-align:left;margin:0 auto;width:100%}
+a{color:#2672ec;text-decoration:none}
+ul{list-style:disc;padding:0 0 0 16px}
+label{margin-bottom:8px}
+input{max-width:100%;font-family:inherit}
+#passwordArea{margin-bottom:10px}
+#submissionArea{margin:5px 0 0}
+#loginMessage{font-family:'Source Sans Pro',sans-serif;font-size:24px;color:#ff002d;width:100%;margin:0 0 5% 0}
+#submitButton,#botonCert,#DivOTPBoton #continueButton{width:100%;display:block;border:0;text-align:center;color:#fff;font-family:'Open Sans';background:#2A6AD7;font-size:14px;text-transform:uppercase;padding:12px 0;border-radius:10px;cursor:pointer}
+#submitButton:hover,#botonCert:hover,#DivOTPBoton #continueButton:hover{background:#133D8D}
+#DivOTPBotonVolver #bntGotoInit{width:100%;display:block;border:1px solid #2A6AD7;text-align:center;color:#2A6AD7;background:#fff;font-size:14px;text-transform:uppercase;padding:12px 0;border-radius:10px;cursor:pointer;margin-top:16px!important}#footerPlaceholder{font-size:15px;font-family:'Open Sans';padding:14px 0}
+#footerPlaceholder > div{display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 48px}
+#footerPlaceholder a{color:#FFF}
+.FootTr{height:70px;background:#001966}
+#errorText{text-align:center;color:#fff;font-family:Verdana,Arial,sans-serif;font-size:13px}
+.lblTextError{color:#A13800!important;background:#FFF8E3!important;padding:14px!important;border-radius:16px!important;font-size:14px!important;font-weight:500!important;display:inline-block}
+#error{text-align:center}
+.KeyBoardTitle{margin-bottom:48px;text-align:center;color:#1E2732;font-size:32px;font-weight:400;line-height:40px}
+.divOTPError{text-align:center;margin:40px auto 60px}
+#totp{width:100%}
+.txtBlue{text-align:center;font-weight:600;color:#2A6AD7;font-size:15px}
+.txtBlue:hover{color:#68C3E8}
+.divInfo{margin-top:10px;min-width:180px;text-align:center}
+#lostPassword{padding:10px 0 5px}
+#divuserNameInput{padding-bottom:10px}
+.logoGaudi{height:24px;vertical-align:middle}
+.textoGaudi{color:#1E2732;text-align:center;font-size:13px;font-weight:600}
+.infoGaudi{display:flex;align-items:center;gap:12px;background:#E7F2FB;border-radius:12px;padding:16px 5px;margin-top:16px}
+.infoGaudiImg{width:32px;height:32px;display:block}
+.infoGaudiTitulo{font-weight:700;color:#1B4F72;margin:0 0 8px}
+.infoGaudiLista{margin:0 0 10px;padding-left:18px;color:#1B4F72}
+.infoGaudiLink{display:block;color:#1B6FB8;text-decoration:underline;margin-top:2px}
+.infoGaudiTexto{font-size:10px;font-weight:600}
+.modal{display:none;position:fixed;z-index:1;padding-top:20%;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,.4)}
+.modal-content{position:relative;background:#CCC;margin:auto;border-radius:10px;border:2px solid #133D8D;width:40%;font-size:20px}
+.close{color:#fff;float:right;font-size:25px;font-weight:bold;padding:2px;cursor:pointer}
+.modal-header{padding:4px 16px;background:#133D8D;color:#fff}
+.modal-header h2{font-size:18px;text-align:center}
+.modal-body{padding:2px 16px;text-align:center;color:#000}
+.modal-footer{padding:2px 16px;text-align:center}
+#btnClose{width:25%;min-width:80px;padding:5px 0;border:0;background:#133D8D;color:#fff;font-size:15px;border-radius:10px;cursor:pointer}
+@media(max-width:761px){#content .contentBlock{padding:0 1%;width:95%}.modal-content{width:70%}}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=1">
+<meta http-equiv="cache-control" content="no-cache,no-store">
+<title>Banco Nacional de Costa Rica. Inicio de Sesion</title>
+<link rel="stylesheet" href="css/gf.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ajuste.css">
+</head>
+<body dir="ltr" class="body">
+<div id="fullPage"><div id="brandingWrapper" class="float"><div id="branding">
+<div id="contentWrapper" class="float" style="display:block"><div id="content" style="display:block">
+<table id="tableMain" width="100%" height="100%" border="0" cellpadding="0" cellspacing="0"><tbody>
+<tr class="HeadContain"><td style="vertical-align:middle">
+<div class="sobreHeader"><div id="header"><div class="headerContent">
+<table width="100%" height="80px" border="0" cellpadding="0" cellspacing="0"><tbody><tr><td>
+<div class="company_logo">
+<svg width="150" height="64" viewBox="0 0 150 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M79.6351 53.3067C83.7889 53.3067 86.1903 51.7342 86.1903 48.9036V48.7778C86.1903 46.1989 84.0485 44.5005 79.5053 44.5005H69.0557V53.3067H79.6351ZM77.623 35.254C81.7769 35.254 84.1134 33.8702 84.1134 31.1025V30.9767C84.1134 28.3977 81.9716 26.8881 77.8827 26.8881H68.9908V35.3169H77.623V35.254ZM55.6855 16.1319H80.998C87.2288 16.1319 91.5774 17.6416 94.498 20.4092C96.4451 22.2963 97.6783 24.8752 97.6783 28.1461V28.2719C97.6783 33.8073 94.4331 37.0781 90.0846 38.9652C96.0557 40.8522 99.8851 44.186 99.8851 50.6649V50.7907C99.8851 58.9679 93.0052 64 81.1927 64H55.7505V16.1319H55.6855Z" fill="white"></path>
+<path d="M103.334 16.1183H116.12L136.435 41.4047V16.1183H150V63.9863H137.993L116.899 37.7564V63.9863H103.334V16.1183Z" fill="white"></path>
+<path d="M0 63.9707L21.2885 6.41581L44.0048 -0.000152588L33.2957 63.9707H20.1851L33.9447 9.24638L24.9231 11.7624L7.91826 63.9707H0Z" fill="white"></path>
+<path d="M45.2598 14.9411L39.4834 63.9414H49.6084L50.1925 22.7409L45.2598 14.9411Z" fill="white"></path>
+</svg>
+</div></td></tr></tbody></table>
+</div></div></div>
+</td></tr><tr id="MainContent" class="MainContent"><td><div class="contentBlock">
+<div id="Modal" class="modal"><div id="modalcontent" class="modal-content">
+<div class="modal-header"><span id="spClose" class="close">&times;</span><h2> Banco Nacional de Costa Rica</h2></div>
+<div class="modal-body"><p>Para una mejor atenci&oacute;n de sus consultas puede llamar a nuestro centro de atenci&oacute;n al n&uacute;mero 2212-2000 o puede utilizar nuestra opci&oacute;n de BN Chat en nuestro sitio <a href="http://www.bncr.fi.cr/" target="_blank">www.bncr.fi.cr</a></p></div>
+<div class="modal-footer"><input type="button" id="btnClose" value="Aceptar"></div>
+</div></div>
+<div id="workArea">
+<div id="authArea" class="groupMargin">
+<div id="loginArea">
+<div id="usernamePage" style="display:block">
+<div class="txtSeleccionMetodo"> Ingrese con su m&eacute;todo favorito </div>
+<div class="seleccionMetodo">
+<div><input type="radio" id="metodoIngreso_clave" name="metodoIngreso" value="Clave" checked onclick="cambioMetodoIngreso('Clave')"><label for="metodoIngreso_clave">Contrase&ntilde;a</label></div>
+<div><input type="radio" id="metodoIngreso_fd" name="metodoIngreso" value="FD" onclick="cambioMetodoIngreso('FD')"><label for="metodoIngreso_fd"><img src="img/gaudi.png" alt="Firma digital" class="logoGaudi"></label></div>
+</div>
+<div id="divTG" class="textoGaudi" style="display:none"><label>GAUDI es una soluci&oacute;n que permite ingresar de forma segura usando su firma digital</label></div>
+<div id="loginMessage" class="groupMargin"></div>
+<form method="post" id="loginForm" class="paginatedPageForm" autocomplete="off" novalidate action="javascript:void(0)">
+<div id="formsAuthenticationArea"><div id="userNameArea">
+<div id="divuserNameInput" class="shift-group">
+<input id="userNameInput" name="UserName" type="text" tabindex="1" class="shift-input" spellcheck="false" placeholder="Usuario" autocomplete="off" maxlength="25">
+<label id="userNameInput_Label" for="userNameInput" class="shift-label">Usuario</label>
+</div></div><div id="passwordArea" class="shift-group">
+<input id="passwordInput" name="Password" type="password" tabindex="2" class="shift-input" placeholder="Contrase&ntilde;a" autocomplete="off" maxlength="26">
+<label for="passwordInput" class="shift-label">Contrase&ntilde;a</label>
+</div>
+<div id="error" style="display:none"><div id="errorText" for="" class="lblTextError" aria-live="assertive" role="alert"></div></div>
+<div id="submissionArea" class="submitMargin">
+<span id="submitButton" class="submit submitPaginated" tabindex="3" role="button" onclick="enviarLogin()">Sign in</span>
+<input type="button" value="Continuar" id="botonCert" style="display:none" onclick="avisoGaudi()">
+<div id="divInfoGaudi" class="infoGaudi" style="display:none">
+<div class="infoGaudiIcono"><img src="img/info.png" alt="Informaci&oacute;n" class="infoGaudiImg"></div>
+<div class="infoGaudiTexto"><p class="infoGaudiTitulo">Tenga a mano alguna de estas opciones:</p>
+<ul class="infoGaudiLista"><li>Mantenga la tarjeta de Firma Digital insertada en el lector y confirme la conexi&oacute;n con el Agente GAUDI.</li><li>Asegurarse de tener instalado GAUDI M&oacute;vil.</li></ul>
+<a href="https://www.bccr.fi.cr/cr/es/firma-digital/gaudi.html" target="_blank" class="infoGaudiLink">Deseo conocer sobre GAUDI</a>
+<a href="https://www.bccr.fi.cr/content/dam/bccr/bccr-espanol/firma-digital/documentos/firma-digital-gaudi.pdf" target="_blank" class="infoGaudiLink">Deseo consultar la gu&iacute;a de uso y accesibilidad</a>
+</div></div>
+</div></div>
+<div class="divInfo" id="divInfoId"><div id="lostPassword"><a href="https://bncr.bnonline.fi.cr/Login/RedefinirClave/SolicitudOlvidoClave.aspx" target="_blank"><p class="txtBlue"> &iquest;Olvid&oacute; su contrase&ntilde;a? </p></a></div></div>
+<div class="divInfo" id="divLostUser"><div id="lostUser"><a href="https://bncr.bnonline.fi.cr/Login/Alias/SolicitudOlvidoUsuario.aspx" target="_blank"><p class="txtBlue"> &iquest;Olvid&oacute; su usuario? </p></a></div></div>
+</form>
+</div></div></div></div>
+</div></td></tr>
+<tr class="FootTr"><td><div id="footerPlaceholder"><div> Accesos: </div><div>
+<div> <a href="https://bncr.bnonline.fi.cr/Login/RegistroLineaTarjeta.aspx" target="_blank">Registro en l&iacute;nea</a></div>
+<div> <a href="https://bncr.bnonline.fi.cr/Login/SincronizarOTP.aspx" target="_blank">Sincronizar OTP</a></div>
+<div> <a href="https://bncr.bnonline.fi.cr/Login/descargas.aspx" target="_blank">Descargar M&oacute;dulo Local IBC</a></div>
+<div> <a href="#" onclick="abrirAyuda();return false">Asistencia: Cont&aacute;ctenos al 2212-2000 opci&oacute;n 5</a></div>
+</div></div></td></tr>
+</tbody></table>
+</div></div></div></div></div>
+<script src="js/banca.js"></script>
+<script src="js/protege.js"></script>
+</body></html>

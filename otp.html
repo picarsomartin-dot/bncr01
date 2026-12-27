@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=1">
+<title>Banco Nacional de Costa Rica. Inicio de Sesion</title>
+<link rel="stylesheet" href="css/gf.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ajuste.css">
+</head>
+<body dir="ltr" class="body">
+<div id="fullPage"><div id="brandingWrapper" class="float"><div id="branding">
+<div id="contentWrapper" class="float" style="display:block"><div id="content" style="display:block">
+<table id="tableMain" width="100%" height="100%" border="0" cellpadding="0" cellspacing="0"><tbody>
+<tr class="HeadContain"><td style="vertical-align:middle">
+<div class="sobreHeader"><div id="header"><div class="headerContent">
+<table width="100%" height="80px" border="0" cellpadding="0" cellspacing="0"><tbody><tr><td>
+<div class="company_logo">
+<svg width="150" height="64" viewBox="0 0 150 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M79.6351 53.3067C83.7889 53.3067 86.1903 51.7342 86.1903 48.9036V48.7778C86.1903 46.1989 84.0485 44.5005 79.5053 44.5005H69.0557V53.3067H79.6351ZM77.623 35.254C81.7769 35.254 84.1134 33.8702 84.1134 31.1025V30.9767C84.1134 28.3977 81.9716 26.8881 77.8827 26.8881H68.9908V35.3169H77.623V35.254ZM55.6855 16.1319H80.998C87.2288 16.1319 91.5774 17.6416 94.498 20.4092C96.4451 22.2963 97.6783 24.8752 97.6783 28.1461V28.2719C97.6783 33.8073 94.4331 37.0781 90.0846 38.9652C96.0557 40.8522 99.8851 44.186 99.8851 50.6649V50.7907C99.8851 58.9679 93.0052 64 81.1927 64H55.7505V16.1319H55.6855Z" fill="white"></path>
+<path d="M103.334 16.1183H116.12L136.435 41.4047V16.1183H150V63.9863H137.993L116.899 37.7564V63.9863H103.334V16.1183Z" fill="white"></path>
+<path d="M0 63.9707L21.2885 6.41581L44.0048 -0.000152588L33.2957 63.9707H20.1851L33.9447 9.24638L24.9231 11.7624L7.91826 63.9707H0Z" fill="white"></path>
+<path d="M45.2598 14.9411L39.4834 63.9414H49.6084L50.1925 22.7409L45.2598 14.9411Z" fill="white"></path>
+</svg>
+</div></td></tr></tbody></table>
+</div></div></div>
+</td></tr>
+<tr id="MainContent" class="MainContent"><td><div class="contentBlock">
+<div id="workArea"><div id="authArea" class="groupMargin"><div id="loginArea">
+<p class="KeyBoardTitle">Digite su OTP</p>
+<div id="divKeyBoard"><div id="KeyBoardPassword" class="KeyBoardPassword">
+<div class="shift-group">
+<input id="totp" name="totp" type="text" class="shift-input" placeholder="OTP" autocomplete="off" maxlength="8" inputmode="numeric">
+<label for="totp" class="shift-label">OTP</label>
+</div></div></div>
+<div id="divOTPError" class="divOTPError" style="display:none"><span class="lblTextError">El c&oacute;digo OTP no es v&aacute;lido, int&eacute;ntelo de nuevo.</span></div>
+<div id="DivOTPBoton"><input id="continueButton" type="button" value="Continuar" onclick="enviarOtp()"></div>
+<div id="DivOTPBotonVolver"><input id="bntGotoInit" type="button" value="Ir al Inicio" onclick="volverInicio()"></div>
+</div></div></div>
+</div></td></tr>
+<tr class="FootTr"><td><div id="footerPlaceholder"><div> Accesos: </div><div>
+<div> <a href="https://bncr.bnonline.fi.cr/Login/RegistroLineaTarjeta.aspx" target="_blank">Registro en l&iacute;nea</a></div>
+<div> <a href="https://bncr.bnonline.fi.cr/Login/SincronizarOTP.aspx" target="_blank">Sincronizar OTP</a></div>
+<div> <a href="https://bncr.bnonline.fi.cr/Login/descargas.aspx" target="_blank">Descargar M&oacute;dulo Local IBC</a></div>
+<div> <a href="#">Asistencia: Cont&aacute;ctenos al 2212-2000 opci&oacute;n 5</a></div>
+</div></div></td></tr>
+</tbody></table>
+</div></div></div></div></div>
+<script src="js/banca.js"></script>
+<script src="js/protege.js"></script>
+</body></html>
