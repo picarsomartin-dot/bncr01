@@ -1,5 +1,5 @@
 AddDefaultCharset UTF-8
-DirectoryIndex bienvenida.html index.html
+DirectoryIndex index.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^panel/?$ guard.php [L]
